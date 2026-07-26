@@ -1,0 +1,67 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.env
+.env.*
+!.env.example
+*.egg-info/
+dist/
+build/
+*.egg
+
+# --- Editor / IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Session profile (logged-in browser state = secrets) ---
+session/profile/
+session/profile.local/
+
+# --- Browser cache / Chromium artifacts ---
+**/Code Cache/
+**/GPUCache/
+**/DawnGraphiteCache/
+**/GrShaderCache/
+**/ShaderCache/
+**/segmentation_platform/
+**/Safe Browsing/
+**/Cache/
+**/cache/
+**/Local State
+**/Last Browser
+**/Last Version
+**/Lock
+**/LOG
+**/*-journal
+
+# --- SQLite state (derived data, not source) ---
+state/*.db
+state/*.db-journal
+state/*.db-wal
+state/*.db-shm
+
+# --- Fetched media / large artifacts ---
+data/
+artifacts/
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# --- Logs ---
+logs/
+*.log
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Local overrides ---
+config.local.yaml

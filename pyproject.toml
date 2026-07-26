@@ -1,0 +1,19 @@
+[project]
+name = "short-handle-discovery"
+version = "0.1.0"
+description = "Discover and track availability of short usernames across platforms"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "playwright>=1.40",
+]
+
+[project.scripts]
+shd = "cli:main"
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
