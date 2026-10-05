@@ -1,0 +1,3 @@
+# Empty file - confirmed taken handles blacklist
+# One handle per line, lowercase
+# Used by the generator to exclude known-taken handles

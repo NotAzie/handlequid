@@ -1,0 +1,3 @@
+# Empty file - confirmed available handles watchlist
+# One handle per line, lowercase
+# These handles are available and can be re-checked periodically
