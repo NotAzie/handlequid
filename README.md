@@ -1,5 +1,10 @@
 # short-handle-discovery
 
+[![PyPI version](https://img.shields.io/pypi/v/short-handle-discovery.svg)](https://pypi.org/project/short-handle-discovery/)
+[![Python versions](https://img.shields.io/pypi/pyversions/short-handle-discovery.svg)](https://pypi.org/project/short-handle-discovery/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
+
 Discover, check, and track availability of short usernames across platforms — starting with Instagram 3-character handles, architected to add more platforms later.
 
 Short handles are scarce and their availability changes over time as accounts are deleted or released. This tool treats checking as a recurring, observable activity: generate or curate candidate handles, probe them against a real browser session, and persist the results so you can see what changed.
@@ -13,6 +18,9 @@ Short handles are scarce and their availability changes over time as accounts ar
 
 The Instagram probe only **observes** — it navigates to a handle's profile page and classifies what it sees. It does not attempt to sign up for or claim handles.
 
+[![Dashboard](https://raw.githubusercontent.com/NotAzie/short-handle-discovery-test/main/assets/screenshot.png)](https://github.com/NotAzie/short-handle-discovery-test)
+
+*Screenshot placeholder — add your own screenshot to `assets/screenshot.png`*
 ## Project structure
 
 ```
@@ -234,3 +242,10 @@ Adding a new platform means adding a new probe module that implements the same i
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Acknowledgements
+
+- Built with [Playwright](https://playwright.dev/) for browser automation
+- Uses SQLite for lightweight, reliable persistence
+- Follows [Keep a Changelog](https://keepachangelog.com/) format
+- Contributing guidelines based on [Contributor Covenant](https://www.contributor-covenant.org/)

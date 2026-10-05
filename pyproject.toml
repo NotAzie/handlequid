@@ -4,16 +4,87 @@ version = "0.1.0"
 description = "Discover and track availability of short usernames across platforms"
 readme = "README.md"
 license = { text = "MIT" }
+authors = [
+    { name = "Mazin", email = "your-email@example.com" }
+]
+keywords = [
+    "username",
+    "handle",
+    "discovery",
+    "instagram",
+    "social-media",
+    "availability",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Utilities",
+]
 requires-python = ">=3.10"
 dependencies = [
     "playwright>=1.40",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.1.0",
+]
+
 [project.scripts]
 shd = "cli:main"
 
+[project.urls]
+Homepage = "https://github.com/NotAzie/short-handle-discovery-test"
+Documentation = "https://github.com/NotAzie/short-handle-discovery-test#readme"
+Source = "https://github.com/NotAzie/short-handle-discovery-test"
+Issues = "https://github.com/NotAzie/short-handle-discovery-test/issues"
+
 [tool.ruff]
 line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# Ignore broad exception catching in browser automation code
+# where we want to handle any Playwright exception gracefully
+ignore = [
+    "BLE001",  # Do not catch blind exception
+    "S110",    # try-except-pass (we sometimes need to silently handle timeouts)
+    "RUF009",  # datetime.now() in dataclass defaults (intentional for session events)
+]
+
+[tool.ruff.format]
+quote-style = "double"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "--strict-markers --tb=short"
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+]
+
+[tool.coverage.run]
+source = ["."]
+branch = true
+omit = [
+    "tests/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if __name__ == .__main__.:",
+]
