@@ -1,10 +1,9 @@
 from __future__ import annotations
 
-from string import digits, ascii_lowercase
-from typing import Iterable
+from collections.abc import Iterable
+from string import ascii_lowercase, digits
 
 from state.models import Handle
-
 
 # Ambiguous or visually confusing characters to exclude by default.
 _DEFAULT_EXCLUDE = set("0o1li1")
@@ -33,7 +32,18 @@ def generate_3char(
     is a large space. For Instagram 3-char specifically you usually want just
     the 3-char slice; pass min_length=3, max_length=3.
     """
-    exclude_set = set(exclude or ())
+    # Use default exclude if none provided
+    if exclude is None:
+        exclude = _DEFAULT_EXCLUDE
+    exclude_set = set(exclude)
+    blacklist_set = set(blacklist or ())
+    allowed = [ch for ch in alphabet if ch not in exclude_set]
+    """Generate candidate handles of length min_length..max_length.
+
+    By default generates all 1..3 char lowercase-alphanumeric handles, which
+    is a large space. For Instagram 3-char specifically you usually want just
+    the 3-char slice; pass min_length=3, max_length=3.
+    """
     blacklist_set = set(blacklist or ())
     allowed = [ch for ch in alphabet if ch not in exclude_set]
 

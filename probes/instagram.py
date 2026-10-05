@@ -1,15 +1,14 @@
 from __future__ import annotations
 
 import logging
-import re
 from typing import Any
 
-from playwright.sync_api import Page, TimeoutError as PlaywrightTimeout
-from playwright.sync_api._generated import BrowserContext
+from playwright.sync_api import Page
+from playwright.sync_api import TimeoutError as PlaywrightTimeout
 
 from probes.base import PlatformProbe, ProbeConfig
 from session.manager import SessionManager
-from state.models import CheckResult, Handle, HandleStatus, Confidence
+from state.models import CheckResult, Confidence, Handle, HandleStatus
 
 logger = logging.getLogger(__name__)
 

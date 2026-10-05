@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 import sqlite3
+from collections.abc import Iterator
 from contextlib import contextmanager
-from datetime import UTC, datetime
+from datetime import datetime
 from pathlib import Path
-from typing import Iterator
+from typing import Any
 
-from state.models import CheckRecord, Confidence, Handle, HandleStatus, CheckResult
+from state.models import CheckRecord, CheckResult, Confidence, Handle, HandleStatus
 
 
 class Store:
@@ -86,7 +87,6 @@ class Store:
             return CheckRecord(
                 id=row.lastrowid,
                 handle=result.handle,
-                platform=result.handle.platform,
                 status=result.status,
                 confidence=result.confidence,
                 checked_at=result.checked_at,

@@ -1,12 +1,11 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import UTC, datetime
-from enum import Enum
 from typing import Any, Protocol
 
-from state.models import CheckResult, Handle, HandleStatus, Confidence
+from state.models import CheckResult, Confidence, Handle, HandleStatus
 
 
 class PageClassifier(Protocol):
@@ -65,8 +64,6 @@ class PlatformProbe(ABC):
         error: Exception | None = None,
     ) -> CheckResult:
         """Fallback classifier used when a platform probe doesn't override."""
-        from session.events import SessionEventType
-        from session.manager import SessionManager
 
         if error is not None:
             msg = str(error)
